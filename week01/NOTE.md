@@ -1,7 +1,7 @@
 # week01 型と制御構文の再確認、配列・辞書・範囲
 
 > **氏名：** リ　アンき
-> **最終更新：** 2026-11-09
+> **最終更新：** 2026-11-16
 > **AI利用レベル：** 演習は 2（生成コード可・4点セット必須）
 > **リファレンス：** swift-grammar-code の `reference/01_basics.md`(https://github.com/NakasenJEC/swift-grammar-code/blob/main/reference/01_basics.md).
 
@@ -31,11 +31,14 @@
 
 **自分の言葉での説明（何を受け取り、何をして、何を返す）：**
 
-names から名前を一つずつ取り出して、scoreOf で点数を調べる。60点以上だったら、名前を passers に追加する。
+説明：names と scores を使う。点数が60以上の人の名前を passers に足す。名前の配列ができる
+
 
 **壊す実験（何を変えたら、何が起きたか）：**
 
-score >= passingScore を score < passingScore に変えると、60点未満の人が選ばれる。
+
+壊す実験：>= を > に変えたら、passers が3名になった。佐藤みなみが入らなかった
+
 
 ### 演習2：scores の合計を total に、平均を average に入れてください
      average は Double です。Int のまま割ると小数点以下が消えます
@@ -94,6 +97,15 @@ let は値を変えないときに使う。var は値を変えるときに使う
 ## 5. 確認テストの振り返り（月曜の後に書く）
 
 （間違えた問題と、なぜ間違えたか。次の週に同じ形式で出たら答えられるか）
+var scores = [82, 55, 91]
+// scores.sorted()       // これだけでは並び替わらない
+// warning: result of call to 'sorted()' is unused
+print(scores)            // [82, 55, 91]
+scores.sort()
+print(scores)            // [55, 82, 91]
+
+`sorted()` が非破壊的なメソッドで、元の配列を変更せず、並べ替えた新しい配列を返すという特徴を理解していなかったため、間違えました。
+答えられる
 
 ---
 
