@@ -144,6 +144,7 @@ for score in scoreOf where score.value >= 80 {
     highScorers += 1
 }
 
+
 check("演習2 80点以上は2名", highScorers == 2)
 
 // 演習3: scores の合計を total に、平均を average に入れてください
@@ -157,6 +158,8 @@ for score in scores {
 }
 
 average = Double(total) / Double(scores.count)
+
+
 
 check("演習3 合計は360", total == 360)
 
@@ -190,14 +193,15 @@ check("演習3 平均は72.0", average == 72.0)
 //print(failers)
 
 
-var failers:[String]=[]
+var failers: [String]=[]
 for i in 0..<names.count{
     if scores[i]<60{
         failers.append(names[i])
-    }
-}
-print(failers)
+        
+    }}
+    print(failers)
 
+//60点より低い人を数える（数える形）
 
 var failCount = 0
 for score in scores{
@@ -206,8 +210,9 @@ for score in scores{
         
     }
 }
-print(failCount)
 
+print(failCount)
+//辞書 scoreOf で、70点より低い人を数える（数える形）
 var lowCount = 0
 for(name,score) in scoreOf{
     if score < 70{
@@ -216,7 +221,7 @@ for(name,score) in scoreOf{
     }
 }
 print(lowCount)
-    
+//欠席した日数の合計と平均（足す形）
 let absences = [0,2,1,5,0]
 var absenceTotal = 0
 for absence in absences{
@@ -224,4 +229,11 @@ for absence in absences{
 }
 let absenceAverage = Double(absenceTotal)/Double(absences.count)
 print(absenceTotal,absenceAverage)
+
+
+
+
+
+
+
 
